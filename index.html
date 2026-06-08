@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CFHP – Charity For Helpless People</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="./CFHP_logo.png">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --brand-blue: #2D4263;
+    --brand-blue-light: #EBF0F5;
+    --brand-blue-dark: #1E2D44;
+    --brand-slate: #839AA8;
+    --green: #1E6B3C;
+    --green-light: #EAF5EE;
+    --text: #1A1A1A;
+    --text-muted: #666;
+    --bg: #F7F9FB;
+    --border: #DDE3EA;
+    --white: #FFFFFF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .nav-logo-icon {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-logo-icon svg { width: 100%; height: 100%; }
+
+  .nav-logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  .nav-logo-text span:first-child {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--brand-blue);
+  }
+
+  .nav-logo-text span:last-child {
+    font-size: 11px;
+    color: var(--brand-slate);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-muted);
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--brand-blue); }
+
+  .btn-nav {
+    background: var(--brand-blue);
+    color: white !important;
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-weight: 500 !important;
+    font-size: 14px;
+    transition: background 0.2s !important;
+  }
+
+  .btn-nav:hover { background: var(--brand-blue-dark) !important; color: white !important; }
+
+  .nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    color: var(--brand-blue);
+  }
+
+  /* HERO */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: calc(100vh - 72px);
+    max-height: 700px;
+  }
+
+  .hero-content {
+    padding: 80px 6% 80px 8%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--brand-blue-light);
+    color: var(--brand-blue);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+    width: fit-content;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--brand-slate);
+    border-radius: 50%;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 4vw, 54px);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--brand-blue);
+    margin-bottom: 20px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--brand-slate);
+  }
+
+  .hero p {
+    font-size: 17px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 36px;
+    max-width: 440px;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--brand-blue);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-primary:hover { background: var(--brand-blue-dark); transform: translateY(-1px); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    border: 1.5px solid var(--border);
+    transition: border-color 0.2s, transform 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-secondary:hover { border-color: var(--brand-blue); color: var(--brand-blue); transform: translateY(-1px); }
+
+  .hero-image {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .hero-image-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background: linear-gradient(to top, rgba(45, 66, 99, 0.4), transparent);
+  }
+
+  .hero-stat-pill {
+    position: absolute;
+    bottom: 28px;
+    left: 28px;
+    background: white;
+    border-radius: 12px;
+    padding: 14px 20px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  }
+
+  .hero-stat-pill .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--brand-blue);
+    line-height: 1;
+  }
+
+  .hero-stat-pill .label {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 3px;
+  }
+
+  /* FEATURED CAMPAIGN */
+  .featured {
+    padding: 88px 8% 96px;
+    background:
+      linear-gradient(135deg, rgba(45,66,99,0.05), rgba(30,107,60,0.08)),
+      var(--white);
+  }
+
+  .featured-header {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 46px;
+  }
+
+  .featured-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 700;
+    color: #00AEB3;
+    line-height: 1;
+  }
+
+  .featured-kicker strong {
+    display: inline-block;
+    background: #FF5B45;
+    color: white;
+    padding: 9px 13px;
+    transform: rotate(-4deg);
+    box-shadow: 0 8px 18px rgba(255,91,69,0.2);
+  }
+
+  .featured-header p {
+    color: var(--text-muted);
+    font-size: 16px;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .campaign-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  .campaign-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 18px 48px rgba(25,34,47,0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .campaign-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 58px rgba(25,34,47,0.12);
+  }
+
+  .campaign-media {
+    position: relative;
+    height: 250px;
+    background: var(--brand-blue-light);
+    overflow: hidden;
+  }
+
+  .campaign-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .campaign-badge {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    background: #FF5B45;
+    color: white;
+    padding: 8px 11px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .campaign-content { padding: 28px; }
+
+  .campaign-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 2.4vw, 32px);
+    line-height: 1.15;
+    color: var(--brand-blue);
+    margin-bottom: 14px;
+  }
+
+  .campaign-content p {
+    color: var(--text-muted);
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 22px;
+  }
+
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+
+  .progress-meta strong { color: var(--brand-blue); }
+
+  .progress-track {
+    width: 100%;
+    height: 12px;
+    background: #E6ECF1;
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #00B8BF, #42B979);
+    border-radius: inherit;
+  }
+
+  .campaign-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 18px;
+  }
+
+  .campaign-percent {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--brand-blue);
+  }
+
+  .campaign-card .btn-primary {
+    padding: 12px 20px;
+    font-size: 13px;
+    text-transform: uppercase;
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--brand-blue);
+    padding: 40px 8%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+
+  .stat-item {
+    text-align: center;
+    padding: 0 20px;
+    border-right: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .stat-item:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    font-weight: 700;
+    color: white;
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: rgba(255,255,255,0.75);
+    margin-top: 4px;
+    display: block;
+  }
+
+  /* ABOUT */
+  .about {
+    padding: 90px 8%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .about-images {
+    position: relative;
+    height: 440px;
+  }
+
+  .about-img-main {
+    width: 78%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 16px;
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  .about-img-secondary {
+    width: 52%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    border: 5px solid var(--bg);
+  }
+
+  .section-eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--brand-slate);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3vw, 38px);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    color: var(--brand-blue);
+  }
+
+  .section-body {
+    font-size: 16px;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+
+  .checkmarks {
+    list-style: none;
+    margin: 24px 0 32px;
+  }
+
+  .checkmarks li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+
+  .checkmarks li::before {
+    content: '';
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    background: var(--green-light);
+    border-radius: 50%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%231E6B3C'%3E%3Cpath fill-rule='evenodd' d='M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z' clip-rule='evenodd'/%3E%3C/svg%3E");
+    background-size: contain;
+  }
+
+  /* FOCUS AREAS */
+  .focus {
+    background: #EDF1F4;
+    padding: 90px 8%;
+  }
+
+  .focus-header {
+    text-align: center;
+    max-width: 560px;
+    margin: 0 auto 56px;
+  }
+
+  .focus-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .focus-card {
+    background: white;
+    border-radius: 16px;
+    padding: 32px 28px;
+    border: 1px solid var(--border);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .focus-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.06);
+  }
+
+  .focus-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+
+  .focus-icon svg { width: 26px; height: 26px; }
+
+  .focus-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--brand-blue);
+  }
+
+  .focus-card p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  /* HOW TO HELP */
+  .help {
+    padding: 90px 8%;
+    text-align: center;
+  }
+
+  .help-header { max-width: 540px; margin: 0 auto 56px; }
+
+  .help-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .help-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px 28px;
+    text-align: left;
+    transition: transform 0.2s;
+  }
+
+  .help-card:hover { transform: translateY(-3px); }
+
+  .help-card .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--brand-slate);
+    opacity: 0.3;
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .help-card h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--brand-blue);
+  }
+
+  .help-card p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  /* TEAM */
+  .team {
+    padding: 90px 8%;
+    background: var(--white);
+  }
+
+  .team-header {
+    max-width: 580px;
+    margin: 0 auto 52px;
+    text-align: center;
+  }
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 1040px;
+    margin: 0 auto;
+    align-items: stretch;
+  }
+
+  .team-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px 22px 26px;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+  }
+
+  .team-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 36px rgba(25,34,47,0.08);
+  }
+
+  .team-avatar {
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+    margin: 0 auto 18px;
+    border: 4px solid var(--white);
+    box-shadow: 0 10px 26px rgba(25,34,47,0.12);
+    overflow: hidden;
+    background: var(--white);
+    flex: 0 0 132px;
+  }
+
+  .team-avatar img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .team-card h3 {
+    font-size: 18px;
+    color: var(--brand-blue);
+    margin-bottom: 5px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .team-role {
+    display: block;
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .team-card p {
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-top: auto;
+  }
+
+  /* CTA BANNER */
+  .cta {
+    background: var(--brand-blue);
+    padding: 80px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  .cta-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 12px;
+  }
+
+  .cta-text p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.85);
+    max-width: 500px;
+  }
+
+  .btn-white {
+    background: white;
+    color: var(--brand-blue);
+    padding: 16px 36px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform 0.15s, box-shadow 0.15s;
+    display: inline-block;
+  }
+
+  .btn-white:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
+
+  /* DONATION DETAILS */
+  .donate {
+    padding: 92px 8%;
+    background: #F4F7F6;
+  }
+
+  .donate-wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 0.95fr 1.35fr;
+    gap: 42px;
+    align-items: start;
+  }
+
+  .donate-panel {
+    background: var(--brand-blue);
+    color: white;
+    border-radius: 14px;
+    padding: 34px;
+    position: sticky;
+    top: 96px;
+  }
+
+  .donate-panel .section-eyebrow { color: rgba(255,255,255,0.72); }
+
+  .donate-panel h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 3vw, 42px);
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+
+  .donate-panel p {
+    color: rgba(255,255,255,0.82);
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .donate-methods {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .method-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    min-height: 220px;
+    box-shadow: 0 12px 34px rgba(25,34,47,0.06);
+  }
+
+  .method-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 76px;
+    height: 42px;
+    border-radius: 9px;
+    color: white;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+
+  .method-logo.bkash { background: #D82465; }
+  .method-logo.nagad { background: #F05A28; }
+  .method-logo.bank { background: var(--brand-blue); }
+
+  .method-card h3 {
+    font-size: 18px;
+    color: var(--brand-blue);
+    margin-bottom: 12px;
+  }
+
+  .method-row {
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+    margin-top: 12px;
+  }
+
+  .method-row span {
+    display: block;
+    color: var(--text-muted);
+    font-size: 12px;
+    margin-bottom: 3px;
+  }
+
+  .method-row strong {
+    display: block;
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  /* CONTACT */
+  .contact {
+    padding: 90px 8%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .contact-info .section-title { margin-bottom: 16px; }
+
+  .contact-detail {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .contact-detail-icon {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    background: var(--brand-blue-light);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .contact-detail-icon svg { width: 18px; height: 18px; fill: var(--brand-blue); }
+
+  .contact-detail-text strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .contact-detail-text span, .contact-detail-text a {
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  .contact-form {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px;
+  }
+
+  .form-group { margin-bottom: 18px; }
+
+  .form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus { border-color: var(--brand-blue); }
+
+  .form-group textarea { resize: vertical; min-height: 110px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  .btn-submit {
+    width: 100%;
+    background: var(--brand-blue);
+    color: white;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 4px;
+  }
+
+  .btn-submit:hover { background: var(--brand-blue-dark); }
+
+  /* REVIEWS */
+  .reviews {
+    padding: 90px 8%;
+    background: linear-gradient(180deg, #F4F7F6 0%, var(--white) 100%);
+  }
+
+  .reviews-header {
+    max-width: 620px;
+    margin: 0 auto 48px;
+    text-align: center;
+  }
+
+  .reviews-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    max-width: 1120px;
+    margin: 0 auto;
+    align-items: start;
+  }
+
+  .review-form,
+  .review-list {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 30px;
+    box-shadow: 0 14px 38px rgba(25,34,47,0.06);
+  }
+
+  .review-form h3,
+  .review-list h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--brand-blue);
+    font-size: 24px;
+    margin-bottom: 22px;
+  }
+
+  .review-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .review-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    background: var(--bg);
+  }
+
+  .review-card p {
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.75;
+    margin-bottom: 14px;
+  }
+
+  .review-person strong {
+    display: block;
+    color: var(--brand-blue);
+    font-size: 15px;
+  }
+
+  .review-person span {
+    display: block;
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #19222F;
+    color: rgba(255,255,255,0.7);
+    padding: 56px 8% 28px;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 40px;
+  }
+
+  .footer-brand p {
+    font-size: 14px;
+    line-height: 1.8;
+    margin-top: 14px;
+    max-width: 320px;
+    color: rgba(255,255,255,0.55);
+  }
+
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .footer-logo-box {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .footer-logo-box svg { width: 100%; height: 100%; }
+
+  .footer-logo-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+  }
+
+  .footer-col h4 {
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 16px;
+  }
+
+  .footer-col ul { list-style: none; }
+
+  .footer-col ul li { margin-bottom: 10px; }
+
+  .footer-col ul li a {
+    color: rgba(255,255,255,0.55);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+  }
+
+  .footer-col ul li a:hover { color: var(--brand-slate); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+  }
+
+  .social-links { display: flex; gap: 12px; }
+
+  .social-link {
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .social-link:hover { border-color: white; color: white; }
+
+  .social-link svg { width: 16px; height: 16px; fill: currentColor; }
+
+  /* MOBILE */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; max-height: unset; }
+    .hero-image { height: 300px; }
+    .hero-content { padding: 56px 6%; }
+    .featured { padding: 68px 6%; }
+    .featured-kicker { flex-wrap: wrap; justify-content: center; }
+    .campaign-grid { grid-template-columns: 1fr; }
+    .campaign-media { height: 220px; }
+    .stats-bar { grid-template-columns: 1fr; gap: 28px; }
+    .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 28px; }
+    .stat-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .about { grid-template-columns: 1fr; gap: 40px; }
+    .about-images { height: 300px; }
+    .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .team-card:first-child { grid-column: 1 / -1; max-width: 420px; width: 100%; margin: 0 auto; }
+    .focus-grid { grid-template-columns: 1fr; }
+    .help-cards { grid-template-columns: 1fr; }
+    .cta { flex-direction: column; text-align: center; }
+    .donate { padding: 68px 6%; }
+    .donate-wrap { grid-template-columns: 1fr; }
+    .donate-panel { position: static; }
+    .donate-methods { grid-template-columns: 1fr; }
+    .contact { grid-template-columns: 1fr; gap: 40px; }
+    .reviews { padding: 68px 6%; }
+    .reviews-wrap { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; gap: 36px; }
+    .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+    .nav-links { display: none; }
+    .nav-links.is-open {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 72px;
+      left: 0;
+      right: 0;
+      background: white;
+      padding: 20px 5%;
+      border-bottom: 1px solid var(--border);
+      gap: 16px;
+      z-index: 99;
+    }
+    .nav-toggle { display: block; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 560px) {
+    nav { padding: 0 4%; }
+    .nav-logo-text span:first-child { font-size: 16px; }
+    .nav-logo-text span:last-child { display: none; }
+    .hero-buttons, .campaign-footer { flex-direction: column; align-items: stretch; }
+    .btn-primary, .btn-secondary, .btn-white { justify-content: center; width: 100%; text-align: center; }
+    .campaign-content { padding: 22px; }
+    .progress-meta { flex-direction: column; gap: 4px; }
+    .team-grid { grid-template-columns: 1fr; }
+    .team-card:first-child { grid-column: auto; max-width: none; }
+    .team, .help, .focus, .about, .contact { padding-left: 6%; padding-right: 6%; }
+    .donate-panel, .method-card, .contact-form, .review-form, .review-list { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<svg style="display: none;">
+  <g id="cfhp-logo">
+    <circle cx="100" cy="100" r="92" fill="#839AA8" />
+    <circle cx="100" cy="100" r="90" fill="#F7F9FB" />
+    <circle cx="100" cy="100" r="86" fill="#2D4263" />
+    <circle cx="100" cy="100" r="60" fill="#839AA8" />
+    <circle cx="100" cy="100" r="58" fill="none" stroke="#2D4263" stroke-width="1.5"/>
+    <path d="M78,131 C85,115 100,105 110,95 C118,87 114,80 123,76 C129,73 133,78 131,84 C128,94 116,105 116,105" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M125,123 C115,115 105,110 98,102 C86,88 98,82 85,82 C80,82 78,87 81,92 C86,100 97,108 97,108" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M85,102 C81,102 79,106 82,110 C85,114 93,118 93,118" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M88,111 C84,111 82,115 85,119 C88,122 95,124 95,124" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M92,119 C88,119 87,123 90,126 C93,129 100,130 100,130" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M110,87 C114,84 120,85 123,89 C126,93 125,98 122,101" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round"/>
+    <path d="M114,94 C118,91 123,93 125,96 C127,100 126,104 123,106" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round"/>
+    <path d="M116,101 C120,99 125,100 126,104 C128,107 126,111 123,112" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round"/>
+    <path id="textPath-top" d="M 24,100 A 76,76 0 0,1 176,100" fill="none" />
+    <path id="textPath-bottom" d="M 176,100 A 76,76 0 0,1 24,100" fill="none" />
+    <text font-family="'DM Sans', sans-serif" font-weight="700" font-size="20" fill="#F7F9FB" letter-spacing="4">
+      <textPath href="#textPath-top" startOffset="50%" text-anchor="middle">CHARITY FOR</textPath>
+    </text>
+    <text font-family="'DM Sans', sans-serif" font-weight="700" font-size="18" fill="#F7F9FB" letter-spacing="3.5">
+      <textPath href="#textPath-bottom" startOffset="50%" text-anchor="middle">HELPLESS PEOPLE</textPath>
+    </text>
+    <polygon points="25,95 28,103 36,103 30,108 32,116 25,111 18,116 20,108 14,103 22,103" fill="#F7F9FB"/>
+    <polygon points="175,95 178,103 186,103 180,108 182,116 175,111 168,116 170,108 164,103 172,103" fill="#F7F9FB"/>
+  </g>
+</svg>
+
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">
+      <svg viewBox="0 0 200 200"><use href="#cfhp-logo"/></svg>
+    </div>
+    <div class="nav-logo-text">
+      <span>CFHP</span>
+      <span>Charity For Helpless People</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#featured">Featured</a></li>
+    <li><a href="#about">About Us</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#focus">Our Work</a></li>
+    <li><a href="#help">Get Involved</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#donate" class="btn-nav">Donate Now</a></li>
+  </ul>
+  <button class="nav-toggle" aria-label="Menu">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-tag">Bangladesh · Since 2024</span>
+    <h1>Every Child Deserves a <em>Brighter</em> Tomorrow</h1>
+    <p>CFHP stands with underprivileged children and families across Bangladesh — providing food, education, and hope to those who need it most.</p>
+    <div class="hero-buttons">
+      <a href="#donate" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        Donate Now
+      </a>
+      <a href="#about" class="btn-secondary">Learn More →</a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <img src="https://images.unsplash.com/photo-1542810634-71277d95dcbb?w=900&q=80&auto=format&fit=crop" alt="Children smiling" />
+    <div class="hero-image-overlay"></div>
+    <div class="hero-stat-pill">
+      <span class="num">50+</span>
+      <span class="label">Children Helped</span>
+    </div>
+  </div>
+</section>
+
+<section class="featured" id="featured">
+  <div class="featured-header">
+    <div class="featured-kicker">
+      <span>Featured</span>
+      <strong>Campaign</strong>
+    </div>
+    <p>Highlighted needs from CFHP's current charity work. Choose a campaign and help us move the progress bar forward today.</p>
+  </div>
+
+  <div class="campaign-grid">
+       <article class="campaign-card">
+      <div class="campaign-media">
+        <img src="./Seweing Machine.jpg" alt="Sewing Machine for CFHP distribution to underprivileged families"/> 
+        <span class="campaign-badge">New</span>
+      </div>
+      <div class="campaign-content">
+        <h3>Sewing Machine for Underprivileged family</h3>
+        <p>Contribute to providing sewing machines to help an underprivileged family generate income and improve their livelihoods.</p>
+        <div class="progress-meta">
+          <span>Raised: <strong>৳5,000</strong></span>
+          <span>Goal: <strong>৳15,000</strong></span> 
+        </div>
+        <div class="progress-track" aria-label="Campaign progress 1 percent">
+          <div class="progress-fill" style="width: 1%;"></div>
+        </div>
+        <div class="campaign-footer">
+          <span class="campaign-percent">33%</span>
+          <a href="#donate" class="btn-primary">Make a Donation</a>
+        </div>
+      </div>
+    </article>    <article class="campaign-card">
+      <div class="campaign-media">
+        <img src="./CFHP_front.jpg" alt="Prepared aid packages for CFHP distribution" />
+        <span class="campaign-badge">New</span>
+      </div>
+      <div class="campaign-content">
+        <h3>Food and health support for families in need</h3>
+        <p>Contribute to food packages, basic health support, and emergency relief for families facing hardship.</p>
+        <div class="progress-meta">
+          <span>Raised: <strong>৳2,020</strong></span>
+          <span>Goal: <strong>৳800,000</strong></span>
+        </div>
+        <div class="progress-track" aria-label="Campaign progress 1 percent">
+          <div class="progress-fill" style="width: 1%;"></div>
+        </div>
+        <div class="campaign-footer">
+          <span class="campaign-percent">1%</span>
+          <a href="#donate" class="btn-primary">Make a Donation</a>
+        </div>
+      </div>
+    </article>
+    <article class="campaign-card">
+      <div class="campaign-media">
+        <img src="./CFHP_event_front.jpg" alt="CFHP volunteers with children at a community event" />
+        <span class="campaign-badge">Urgent</span>
+      </div>
+      <div class="campaign-content">
+        <h3>Support education, meals, and safe care for children</h3>
+        <p>Your gift helps CFHP provide learning materials, food support, and community care for underprivileged children in Bangladesh.</p>
+        <div class="progress-meta">
+          <span>Raised: <strong>৳11,810</strong></span>
+          <span>Goal: <strong>৳550,000</strong></span>
+        </div>
+        <div class="progress-track" aria-label="Campaign progress 2 percent">
+          <div class="progress-fill" style="width: 2%;"></div>
+        </div>
+        <div class="campaign-footer">
+          <span class="campaign-percent">2%</span>
+          <a href="#donate" class="btn-primary">Make a Donation</a>
+        </div>
+      </div>
+    </article>
+
+
+      </div>
+    </article>
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="stat-item">
+    <span class="stat-num">50+</span>
+    <span class="stat-label">Children Supported</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">5+</span>
+    <span class="stat-label">Families Reached</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">2+</span>
+    <span class="stat-label">Districts Covered</span>
+  </div>
+</div>
+
+<section class="about" id="about">
+  <div class="about-images">
+    <img class="about-img-main" src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=700&q=80&auto=format&fit=crop" alt="Volunteer helping children" />
+    <img class="about-img-secondary" src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=400&q=80&auto=format&fit=crop" alt="Family receiving help" />
+  </div>
+  <div class="about-text">
+    <p class="section-eyebrow">Who We Are</p>
+    <h2 class="section-title">A Community Built on Compassion</h2>
+    <p class="section-body">Charity For Helpless People (CFHP) is a non-profit organization based in Bangladesh. We believe no child should grow up without food, education, or safety — and no family should face hardship alone.</p>
+    <p class="section-body">We work directly with underprivileged communities to deliver real, lasting change.</p>
+    <ul class="checkmarks">
+      <li>Free meals and nutrition support for children</li>
+      <li>Educational materials and school support</li>
+      <li>Emergency aid for struggling families</li>
+      <li>Volunteer-driven community programs</li>
+    </ul>
+    <a href="#focus" class="btn-primary">See Our Work →</a>
+  </div>
+</section>
+
+<section class="team" id="team">
+  <div class="team-header">
+    <p class="section-eyebrow">Our Team</p>
+    <h2 class="section-title">People Behind the Mission</h2>
+    <p class="section-body">CFHP is powered by organizers, volunteers, and community supporters who work together to serve children and families with dignity.</p>
+  </div>
+
+  <div class="team-grid">
+    <article class="team-card">
+      <div class="team-avatar">
+        <img src="./Sumaiya_CFHP.jpg" alt="Sumaiya Akter" loading="lazy" />
+      </div>
+      <h3>Sumaiya Akter</h3>
+      <span class="team-role">Founder & Director</span>
+      <p>Leads the vision, campaign planning, and long-term community support programs for CFHP.</p>
+    </article>
+
+    <article class="team-card">
+      <div class="team-avatar">
+        <img src="./Alfi vai_CFHP.jpg" alt="Shah Syed Mozadded Alfasani" loading="lazy" />
+      </div>
+      <h3>Shah Syed Mozadded Alfasani</h3>
+      <span class="team-role">Co-Founder & Director</span>
+      <p>Leads the vision alongside founder, campaign planning, and long-term community support programs for CFHP.</p>
+    </article>
+
+    <article class="team-card">
+      <div class="team-avatar">
+        <img src="./Alif_CFHP.jpeg" alt="Md. Ahthasham Rasul Alif" loading="lazy" />
+      </div>
+      <h3>Md. Ahthasham Rasul Alif</h3> 
+      <span class="team-role">Chief Operations Officer</span>
+      <p>Helps identify Operations needs, organize charity materials, and support entire operations for CFHP.</p>
+    </article>
+
+  </div>
+</section>
+
+<section class="focus" id="focus">
+  <div class="focus-header">
+    <p class="section-eyebrow">What We Do</p>
+    <h2 class="section-title">Our Areas of Impact</h2>
+  </div>
+  <div class="focus-grid">
+    <div class="focus-card">
+      <div class="focus-icon" style="background: var(--brand-blue-light)">
+        <svg viewBox="0 0 24 24" fill="#2D4263" xmlns="http://www.w3.org/2000/svg"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6L23 9zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg>
+      </div>
+      <h3>Education</h3>
+      <p>We provide school supplies, learning support, and tutoring for children from low-income households who cannot afford quality education.</p>
+    </div>
+    <div class="focus-card">
+      <div class="focus-icon" style="background: #EAF5EE;">
+        <svg viewBox="0 0 24 24" fill="#1E6B3C" xmlns="http://www.w3.org/2000/svg"><path d="M18.06 22.99h1.66c.84 0 1.53-.64 1.63-1.46L23 5.05h-5V1h-1.97v4.05h-4.97l.3 2.34c1.71.47 3.31 1.32 4.27 2.26 1.44 1.42 2.43 2.89 2.43 5.29v8.05zM1 21.99V21h15.03v.99c0 .55-.45 1-1.01 1H2.01c-.56 0-1.01-.45-1.01-1zm15.03-7c0-8-15.03-8-15.03 0h15.03zM1.02 17h15v2h-15z"/></svg>
+      </div>
+      <h3>Nutrition & Food</h3>
+      <p>Through regular meal drives and food distribution, we ensure that children and families facing hunger receive proper nutrition.</p>
+    </div>
+    <div class="focus-card">
+      <div class="focus-icon" style="background: #EAF1F7;">
+        <svg viewBox="0 0 24 24" fill="#1565C0" xmlns="http://www.w3.org/2000/svg"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+      </div>
+      <h3>Family Support</h3>
+      <p>We offer emergency relief, counseling referrals, and community resources to underprivileged families facing dire circumstances.</p>
+    </div>
+  </div>
+</section>
+
+<section class="help" id="help">
+  <div class="help-header">
+    <p class="section-eyebrow">Get Involved</p>
+    <h2 class="section-title">How You Can Make a Difference</h2>
+  </div>
+  <div class="help-cards">
+    <div class="help-card">
+      <div class="num">01</div>
+      <h3>Donate</h3>
+      <p>Any amount helps. Your donation goes directly toward feeding children, funding education, and supporting vulnerable families.</p>
+    </div>
+    <div class="help-card">
+      <div class="num">02</div>
+      <h3>Volunteer</h3>
+      <p>Join our team on the ground. Help organize meals, teach children, or support our community events across Bangladesh.</p>
+    </div>
+    <div class="help-card">
+      <div class="num">03</div>
+      <h3>Spread the Word</h3>
+      <p>Share our mission with friends and family. Awareness is one of the most powerful tools for creating lasting change.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="cta-text">
+    <h2>Your Generosity Changes Lives</h2>
+    <p>Join hundreds of supporters helping us build a Bangladesh where every child has food, education, and opportunity.</p>
+  </div>
+  <a href="#donate" class="btn-white">Donate Today</a>
+</section>
+
+<section class="donate" id="donate">
+  <div class="donate-wrap">
+    <div class="donate-panel">
+      <p class="section-eyebrow">Donation Details</p>
+      <h2>Send your support directly to CFHP</h2>
+      <p>After clicking Donate Now, supporters can quickly see the available Bkash, Nagad, and bank transfer details. Please include your name or campaign note in the payment reference where possible.</p>
+    </div>
+
+    <div class="donate-methods" aria-label="Donation payment methods">
+      <article class="method-card">
+        <div class="method-logo bkash">bKash</div>
+        <h3>Bkash</h3>
+        <div class="method-row">
+          <span>Account Type</span>
+          <strong>Personal</strong>
+        </div>
+        <div class="method-row">
+          <span>Account Number</span>
+          <strong>01700-000000</strong>
+        </div>
+      </article>
+
+      <article class="method-card">
+        <div class="method-logo nagad">Nagad</div>
+        <h3>Nagad</h3>
+        <div class="method-row">
+          <span>Account Type</span>
+          <strong>Personal</strong>
+        </div>
+        <div class="method-row">
+          <span>Account Number</span>
+          <strong>01800-000000</strong>
+        </div>
+      </article>
+
+      <article class="method-card">
+        <div class="method-logo bank">Bank</div>
+        <h3>Bank Transfer</h3>
+        <div class="method-row">
+          <span>Account Name</span>
+          <strong>Charity For Helpless People</strong>
+        </div>
+        <div class="method-row">
+          <span>Account Number</span>
+          <strong>0000-0000-0000</strong>
+        </div>
+        <div class="method-row">
+          <span>Bank</span>
+          <strong>Bank Name, Dhaka Branch</strong>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-info">
+    <p class="section-eyebrow">Reach Out</p>
+    <h2 class="section-title">Get In Touch</h2>
+    <p class="section-body">We'd love to hear from you — whether you want to donate, volunteer, or simply learn more about our work.</p>
+
+    <div class="contact-detail">
+      <div class="contact-detail-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+      </div>
+      <div class="contact-detail-text">
+        <strong>Location</strong>
+        <span>Dhaka, Bangladesh</span>
+      </div>
+    </div>
+
+    <div class="contact-detail">
+      <div class="contact-detail-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      </div>
+      <div class="contact-detail-text">
+        <strong>Email</strong>
+        <span>contact@cfhp.org.bd</span>
+      </div>
+    </div>
+
+    <div class="contact-detail">
+      <div class="contact-detail-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02L6.62 10.79z"/></svg>
+      </div>
+      <div class="contact-detail-text">
+        <strong>Phone</strong>
+        <span>+880 1700-000000</span>
+      </div>
+    </div>
+
+    <div class="contact-detail">
+      <div class="contact-detail-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      </div>
+      <div class="contact-detail-text">
+        <strong>Facebook</strong>
+        <a href="https://www.facebook.com/profile.php?id=61574738292665" target="_blank" style="color: var(--brand-blue); text-decoration: none; font-weight: 500;">CFHP – Charity For Helpless People</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-form">
+    <h3 style="font-family: 'Playfair Display', serif; font-size: 22px; margin-bottom: 24px; color: var(--brand-blue);">Send Us a Message</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" placeholder="Your name" />
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="your@email.com" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Subject</label>
+      <input type="text" placeholder="How can we help?" />
+    </div>
+    <div class="form-group">
+      <label>Message</label>
+      <textarea placeholder="Write your message here..."></textarea>
+    </div>
+    <button class="btn-submit">Send Message</button>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="reviews-header">
+    <p class="section-eyebrow">Community Reviews</p>
+    <h2 class="section-title">Share Your Experience</h2>
+    <p class="section-body">Supporters, volunteers, and community members can leave a review about their experience with CFHP.</p>
+  </div>
+
+  <div class="reviews-wrap">
+    <form class="review-form" id="reviewForm">
+      <h3>Add Your Review</h3>
+      <div class="form-group">
+        <label for="reviewName">Name</label>
+        <input id="reviewName" type="text" placeholder="Your full name" required />
+      </div>
+      <div class="form-group">
+        <label for="reviewProfession">Professional Detail</label>
+        <input id="reviewProfession" type="text" placeholder="Teacher, Student, Volunteer, Business Owner..." required />
+      </div>
+      <div class="form-group">
+        <label for="reviewText">Review</label>
+        <textarea id="reviewText" placeholder="Write your review here..." required></textarea>
+      </div>
+      <button class="btn-submit" type="submit">Share Review</button>
+    </form>
+
+    <div class="review-list" id="reviewList">
+      <h3>What People Say</h3>
+
+      <article class="review-card">
+        <p>CFHP's work feels honest and direct. Their team reaches families with care, and the children are treated with respect.</p>
+        <div class="review-person">
+          <strong>Sample Reviewer</strong>
+          <span>Community Supporter</span>
+        </div>
+      </article>
+
+      <article class="review-card">
+        <p>I joined one of the events as a volunteer and saw how carefully the team organizes food, learning materials, and support.</p>
+        <div class="review-person">
+          <strong>Sample Volunteer</strong>
+          <span>Student Volunteer</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="footer-logo">
+        <div class="footer-logo-box">
+          <svg viewBox="0 0 200 200"><use href="#cfhp-logo"/></svg>
+        </div>
+        <span class="footer-logo-name">CFHP</span>
+      </a>
+      <p>Charity For Helpless People is dedicated to uplifting children and families in need across Bangladesh through compassionate, community-driven action.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#featured">Featured Campaign</a></li>
+        <li><a href="#team">Our Team</a></li>
+        <li><a href="#focus">Our Work</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#help">Get Involved</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#donate">Donate</a></li>
+        <li><a href="#contact">Volunteer</a></li>
+        <li><a href="https://www.facebook.com/profile.php?id=61574738292665" target="_blank">Facebook Page</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 CFHP – Charity For Helpless People. All rights reserved.</span>
+    <div class="social-links">
+      <a href="https://www.facebook.com/profile.php?id=61574738292665" target="_blank" class="social-link" aria-label="Facebook">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const toggle = document.querySelector('.nav-toggle');
+  const navLinks = document.querySelector('.nav-links');
+  toggle.addEventListener('click', () => {
+    navLinks.classList.toggle('is-open');
+  });
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', () => {
+      if (window.innerWidth <= 900) navLinks.classList.remove('is-open');
+    });
+  });
+
+  const reviewForm = document.querySelector('#reviewForm');
+  const reviewList = document.querySelector('#reviewList');
+
+  reviewForm.addEventListener('submit', event => {
+    event.preventDefault();
+
+    const name = document.querySelector('#reviewName').value.trim();
+    const profession = document.querySelector('#reviewProfession').value.trim();
+    const review = document.querySelector('#reviewText').value.trim();
+
+    if (!name || !profession || !review) return;
+
+    const card = document.createElement('article');
+    card.className = 'review-card';
+    const reviewText = document.createElement('p');
+    const reviewPerson = document.createElement('div');
+    const reviewerName = document.createElement('strong');
+    const reviewerProfession = document.createElement('span');
+
+    reviewPerson.className = 'review-person';
+    reviewText.textContent = review;
+    reviewerName.textContent = name;
+    reviewerProfession.textContent = profession;
+
+    reviewPerson.append(reviewerName, reviewerProfession);
+    card.append(reviewText, reviewPerson);
+
+    reviewList.insertBefore(card, reviewList.children[1]);
+    reviewForm.reset();
+  });
+</script>
+</body>
+</html>
